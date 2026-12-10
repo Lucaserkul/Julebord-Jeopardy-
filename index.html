@@ -5,43 +5,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sang-Jeopardy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0b1a8c;--deep:#060f52;--gold:#ffcc3d;--red:#d7263d;--green:#1f8a4c;--ink:#fff}
+/* VOICE festlig og varm · IDEA juletre-pynt: girlander, kranser, innpakkede gaver · PICTURE brettet som en vegg av gaver med sløyfer · COLOUR granfarget grønn, julerød, gull, krem · TYPE Mountains of Christmas + Anton + Nunito · LAYOUT girlander øverst, kranser rundt tittel */
+:root{--bg:#0c3322;--deep:#072116;--red:#c8102e;--red2:#8e0b20;--green:#1b7f45;--gold:#f2c14e;--cream:#fff6e5;--ink:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#1a2bb5,var(--deep) 70%);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-h1,h2,.val,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px}
-h1{font-size:clamp(40px,9vw,84px);line-height:1;margin:0;color:var(--gold);text-shadow:0 4px 0 #000a}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#17543a,var(--bg) 45%,var(--deep));color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+h1,.xmas{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700}
+h1{font-size:clamp(46px,10vw,92px);line-height:1;margin:0;color:var(--gold);text-shadow:0 3px 0 #6b1020,0 6px 18px #000a}
+h2,.val,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px}
 .wrap{max-width:1200px;margin:0 auto;padding:20px max(4vw,14px)}
 .hide{display:none!important}
 button,input{font:inherit}
-.btn{background:var(--gold);color:#1a1200;border:0;border-radius:14px;padding:14px 22px;font-weight:900;font-size:18px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 #a37a00}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a37a00}
-.btn.sec{background:#ffffff1f;color:#fff;box-shadow:none;border:2px solid #ffffff55}
-.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #7a0f1d}
-input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffffff55;background:#fff;color:#111;font-size:20px;text-transform:none}
-.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:20px;padding:20px}
+.btn{background:linear-gradient(#ff3b4f,var(--red));color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:900;font-size:18px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 var(--red2),inset 0 0 0 2px #ffffff30}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
+.btn.sec{background:#ffffff14;color:var(--cream);box-shadow:none;border:2px solid #f2c14e88}
+.btn.gold{background:linear-gradient(#ffd96b,var(--gold));color:#3a2500;box-shadow:0 4px 0 #9c7418}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid #f2c14e;background:var(--cream);color:#2a1a10;font-size:20px}
+.card{position:relative;background:linear-gradient(#ffffff14,#ffffff08);border:2px solid #f2c14e66;border-radius:22px;padding:24px 20px 20px;box-shadow:0 10px 30px #0006}
+.card>.cbow{position:absolute;top:-30px;left:50%;width:86px;height:56px;transform:translateX(-50%);filter:drop-shadow(0 3px 2px #0006)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.muted{opacity:.75;font-size:15px}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 60%,#fff6,transparent),radial-gradient(3px 3px at 40% 80%,#fff5,transparent),radial-gradient(2px 2px at 85% 15%,#fff7,transparent);background-size:300px 300px;animation:fall 20s linear infinite}
-@keyframes fall{to{background-position:0 300px}}
+.muted{opacity:.8;font-size:15px}
+.garland{position:relative;height:70px;margin-bottom:-30px;pointer-events:none;z-index:2}
+.garland svg{display:block}
+.bulbs{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(2px 2px at 70% 60%,#fff7,transparent),radial-gradient(3px 3px at 40% 80%,#fff6,transparent),radial-gradient(2px 2px at 85% 15%,#fff8,transparent),radial-gradient(2px 2px at 55% 45%,#fff6,transparent);background-size:280px 280px;animation:fall 22s linear infinite}
+@keyframes fall{to{background-position:0 280px}}
+.wreath{width:var(--w,120px);aspect-ratio:1;display:block;filter:drop-shadow(0 6px 8px #0007)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="snow"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b5c"/><stop offset="1" stop-color="#b3132a"/></linearGradient>
+  <pattern id="gar" width="180" height="70" patternUnits="userSpaceOnUse">
+   <path d="M-10 6 Q90 62 190 6" fill="none" stroke="#14532b" stroke-width="16" stroke-linecap="round"/>
+   <path d="M-10 6 Q90 62 190 6" fill="none" stroke="#2f8f4e" stroke-width="10" stroke-dasharray="3 5" stroke-linecap="round"/>
+   <path d="M-10 6 Q90 62 190 6" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-dasharray="8 6"/>
+   <g class="bulbs"><rect x="43" y="28" width="6" height="5" fill="#c9a23a"/><ellipse cx="46" cy="40" rx="6" ry="8" fill="#ff3b4f"/>
+   <rect x="87" y="35" width="6" height="5" fill="#c9a23a"/><ellipse cx="90" cy="47" rx="6" ry="8" fill="#ffd23f"/>
+   <rect x="131" y="28" width="6" height="5" fill="#c9a23a"/><ellipse cx="134" cy="40" rx="6" ry="8" fill="#4fc3ff"/></g>
+  </pattern>
+ </defs>
+ <symbol id="bow" viewBox="0 0 100 64">
+  <path d="M46 34 L28 62 L38 58 L44 64 L50 36Z" fill="#a50f22"/><path d="M54 34 L72 62 L62 58 L56 64 L50 36Z" fill="#a50f22"/>
+  <path d="M50 30 C34 2,2 4,6 26 C9 44,36 40,50 30Z" fill="url(#rb)" stroke="#8a0c1d" stroke-width="2"/>
+  <path d="M50 30 C66 2,98 4,94 26 C91 44,64 40,50 30Z" fill="url(#rb)" stroke="#8a0c1d" stroke-width="2"/>
+  <path d="M16 18 C22 12,32 14,40 24" fill="none" stroke="#ff9aa6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 18 C78 12,68 14,60 24" fill="none" stroke="#ff9aa6" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="50" cy="31" rx="9" ry="10" fill="#c8102e" stroke="#8a0c1d" stroke-width="2"/>
+ </symbol>
+ <symbol id="wreath" viewBox="0 0 200 200">
+  <ellipse cx="178.0" cy="100.0" rx="15" ry="6" transform="rotate(65 178.0 100.0)" fill="#1d6b39"/><ellipse cx="176.3" cy="116.2" rx="15" ry="6" transform="rotate(77 176.3 116.2)" fill="#2c8a4b"/><ellipse cx="171.3" cy="131.7" rx="15" ry="6" transform="rotate(89 171.3 131.7)" fill="#15582d"/><ellipse cx="163.1" cy="145.8" rx="15" ry="6" transform="rotate(101 163.1 145.8)" fill="#3a9e5a"/><ellipse cx="152.2" cy="158.0" rx="15" ry="6" transform="rotate(113 152.2 158.0)" fill="#1d6b39"/><ellipse cx="139.0" cy="167.5" rx="15" ry="6" transform="rotate(125 139.0 167.5)" fill="#2c8a4b"/><ellipse cx="124.1" cy="174.2" rx="15" ry="6" transform="rotate(137 124.1 174.2)" fill="#15582d"/><ellipse cx="108.2" cy="177.6" rx="15" ry="6" transform="rotate(149 108.2 177.6)" fill="#3a9e5a"/><ellipse cx="91.8" cy="177.6" rx="15" ry="6" transform="rotate(161 91.8 177.6)" fill="#1d6b39"/><ellipse cx="75.9" cy="174.2" rx="15" ry="6" transform="rotate(173 75.9 174.2)" fill="#2c8a4b"/><ellipse cx="61.0" cy="167.5" rx="15" ry="6" transform="rotate(185 61.0 167.5)" fill="#15582d"/><ellipse cx="47.8" cy="158.0" rx="15" ry="6" transform="rotate(197 47.8 158.0)" fill="#3a9e5a"/><ellipse cx="36.9" cy="145.8" rx="15" ry="6" transform="rotate(209 36.9 145.8)" fill="#1d6b39"/><ellipse cx="28.7" cy="131.7" rx="15" ry="6" transform="rotate(221 28.7 131.7)" fill="#2c8a4b"/><ellipse cx="23.7" cy="116.2" rx="15" ry="6" transform="rotate(233 23.7 116.2)" fill="#15582d"/><ellipse cx="22.0" cy="100.0" rx="15" ry="6" transform="rotate(245 22.0 100.0)" fill="#3a9e5a"/><ellipse cx="23.7" cy="83.8" rx="15" ry="6" transform="rotate(257 23.7 83.8)" fill="#1d6b39"/><ellipse cx="28.7" cy="68.3" rx="15" ry="6" transform="rotate(269 28.7 68.3)" fill="#2c8a4b"/><ellipse cx="36.9" cy="54.2" rx="15" ry="6" transform="rotate(281 36.9 54.2)" fill="#15582d"/><ellipse cx="47.8" cy="42.0" rx="15" ry="6" transform="rotate(293 47.8 42.0)" fill="#3a9e5a"/><ellipse cx="61.0" cy="32.5" rx="15" ry="6" transform="rotate(305 61.0 32.5)" fill="#1d6b39"/><ellipse cx="75.9" cy="25.8" rx="15" ry="6" transform="rotate(317 75.9 25.8)" fill="#2c8a4b"/><ellipse cx="91.8" cy="22.4" rx="15" ry="6" transform="rotate(329 91.8 22.4)" fill="#15582d"/><ellipse cx="108.2" cy="22.4" rx="15" ry="6" transform="rotate(341 108.2 22.4)" fill="#3a9e5a"/><ellipse cx="124.1" cy="25.8" rx="15" ry="6" transform="rotate(353 124.1 25.8)" fill="#1d6b39"/><ellipse cx="139.0" cy="32.5" rx="15" ry="6" transform="rotate(365 139.0 32.5)" fill="#2c8a4b"/><ellipse cx="152.2" cy="42.0" rx="15" ry="6" transform="rotate(377 152.2 42.0)" fill="#15582d"/><ellipse cx="163.1" cy="54.2" rx="15" ry="6" transform="rotate(389 163.1 54.2)" fill="#3a9e5a"/><ellipse cx="171.3" cy="68.3" rx="15" ry="6" transform="rotate(401 171.3 68.3)" fill="#1d6b39"/><ellipse cx="176.3" cy="83.8" rx="15" ry="6" transform="rotate(413 176.3 83.8)" fill="#2c8a4b"/><ellipse cx="165.6" cy="106.9" rx="15" ry="6" transform="rotate(71 165.6 106.9)" fill="#2c8a4b"/><ellipse cx="162.5" cy="121.3" rx="15" ry="6" transform="rotate(84 162.5 121.3)" fill="#15582d"/><ellipse cx="156.1" cy="134.7" rx="15" ry="6" transform="rotate(97 156.1 134.7)" fill="#3a9e5a"/><ellipse cx="147.0" cy="146.3" rx="15" ry="6" transform="rotate(110 147.0 146.3)" fill="#1d6b39"/><ellipse cx="135.5" cy="155.6" rx="15" ry="6" transform="rotate(122 135.5 155.6)" fill="#2c8a4b"/><ellipse cx="122.3" cy="162.1" rx="15" ry="6" transform="rotate(135 122.3 162.1)" fill="#15582d"/><ellipse cx="107.9" cy="165.5" rx="15" ry="6" transform="rotate(148 107.9 165.5)" fill="#3a9e5a"/><ellipse cx="93.1" cy="165.6" rx="15" ry="6" transform="rotate(161 93.1 165.6)" fill="#1d6b39"/><ellipse cx="78.7" cy="162.5" rx="15" ry="6" transform="rotate(174 78.7 162.5)" fill="#2c8a4b"/><ellipse cx="65.3" cy="156.1" rx="15" ry="6" transform="rotate(187 65.3 156.1)" fill="#15582d"/><ellipse cx="53.7" cy="147.0" rx="15" ry="6" transform="rotate(200 53.7 147.0)" fill="#3a9e5a"/><ellipse cx="44.4" cy="135.5" rx="15" ry="6" transform="rotate(212 44.4 135.5)" fill="#1d6b39"/><ellipse cx="37.9" cy="122.3" rx="15" ry="6" transform="rotate(225 37.9 122.3)" fill="#2c8a4b"/><ellipse cx="34.5" cy="107.9" rx="15" ry="6" transform="rotate(238 34.5 107.9)" fill="#15582d"/><ellipse cx="34.4" cy="93.1" rx="15" ry="6" transform="rotate(251 34.4 93.1)" fill="#3a9e5a"/><ellipse cx="37.5" cy="78.7" rx="15" ry="6" transform="rotate(264 37.5 78.7)" fill="#1d6b39"/><ellipse cx="43.9" cy="65.3" rx="15" ry="6" transform="rotate(277 43.9 65.3)" fill="#2c8a4b"/><ellipse cx="53.0" cy="53.7" rx="15" ry="6" transform="rotate(290 53.0 53.7)" fill="#15582d"/><ellipse cx="64.5" cy="44.4" rx="15" ry="6" transform="rotate(302 64.5 44.4)" fill="#3a9e5a"/><ellipse cx="77.7" cy="37.9" rx="15" ry="6" transform="rotate(315 77.7 37.9)" fill="#1d6b39"/><ellipse cx="92.1" cy="34.5" rx="15" ry="6" transform="rotate(328 92.1 34.5)" fill="#2c8a4b"/><ellipse cx="106.9" cy="34.4" rx="15" ry="6" transform="rotate(341 106.9 34.4)" fill="#15582d"/><ellipse cx="121.3" cy="37.5" rx="15" ry="6" transform="rotate(354 121.3 37.5)" fill="#3a9e5a"/><ellipse cx="134.7" cy="43.9" rx="15" ry="6" transform="rotate(367 134.7 43.9)" fill="#1d6b39"/><ellipse cx="146.3" cy="53.0" rx="15" ry="6" transform="rotate(380 146.3 53.0)" fill="#2c8a4b"/><ellipse cx="155.6" cy="64.5" rx="15" ry="6" transform="rotate(392 155.6 64.5)" fill="#15582d"/><ellipse cx="162.1" cy="77.7" rx="15" ry="6" transform="rotate(405 162.1 77.7)" fill="#3a9e5a"/><ellipse cx="165.5" cy="92.1" rx="15" ry="6" transform="rotate(418 165.5 92.1)" fill="#1d6b39"/><ellipse cx="189.9" cy="104.7" rx="15" ry="6" transform="rotate(68 189.9 104.7)" fill="#15582d"/><ellipse cx="186.1" cy="126.1" rx="15" ry="6" transform="rotate(82 186.1 126.1)" fill="#3a9e5a"/><ellipse cx="177.4" cy="145.9" rx="15" ry="6" transform="rotate(96 177.4 145.9)" fill="#1d6b39"/><ellipse cx="164.2" cy="163.1" rx="15" ry="6" transform="rotate(110 164.2 163.1)" fill="#2c8a4b"/><ellipse cx="147.2" cy="176.6" rx="15" ry="6" transform="rotate(123 147.2 176.6)" fill="#15582d"/><ellipse cx="127.5" cy="185.7" rx="15" ry="6" transform="rotate(137 127.5 185.7)" fill="#3a9e5a"/><ellipse cx="106.2" cy="189.8" rx="15" ry="6" transform="rotate(151 106.2 189.8)" fill="#1d6b39"/><ellipse cx="84.5" cy="188.7" rx="15" ry="6" transform="rotate(165 84.5 188.7)" fill="#2c8a4b"/><ellipse cx="63.7" cy="182.4" rx="15" ry="6" transform="rotate(179 63.7 182.4)" fill="#15582d"/><ellipse cx="45.1" cy="171.3" rx="15" ry="6" transform="rotate(193 45.1 171.3)" fill="#3a9e5a"/><ellipse cx="29.6" cy="156.1" rx="15" ry="6" transform="rotate(206 29.6 156.1)" fill="#1d6b39"/><ellipse cx="18.2" cy="137.6" rx="15" ry="6" transform="rotate(220 18.2 137.6)" fill="#2c8a4b"/><ellipse cx="11.6" cy="116.9" rx="15" ry="6" transform="rotate(234 11.6 116.9)" fill="#15582d"/><ellipse cx="10.1" cy="95.3" rx="15" ry="6" transform="rotate(248 10.1 95.3)" fill="#3a9e5a"/><ellipse cx="13.9" cy="73.9" rx="15" ry="6" transform="rotate(262 13.9 73.9)" fill="#1d6b39"/><ellipse cx="22.6" cy="54.1" rx="15" ry="6" transform="rotate(276 22.6 54.1)" fill="#2c8a4b"/><ellipse cx="35.8" cy="36.9" rx="15" ry="6" transform="rotate(290 35.8 36.9)" fill="#15582d"/><ellipse cx="52.8" cy="23.4" rx="15" ry="6" transform="rotate(303 52.8 23.4)" fill="#3a9e5a"/><ellipse cx="72.5" cy="14.3" rx="15" ry="6" transform="rotate(317 72.5 14.3)" fill="#1d6b39"/><ellipse cx="93.8" cy="10.2" rx="15" ry="6" transform="rotate(331 93.8 10.2)" fill="#2c8a4b"/><ellipse cx="115.5" cy="11.3" rx="15" ry="6" transform="rotate(345 115.5 11.3)" fill="#15582d"/><ellipse cx="136.3" cy="17.6" rx="15" ry="6" transform="rotate(359 136.3 17.6)" fill="#3a9e5a"/><ellipse cx="154.9" cy="28.7" rx="15" ry="6" transform="rotate(373 154.9 28.7)" fill="#1d6b39"/><ellipse cx="170.4" cy="43.9" rx="15" ry="6" transform="rotate(386 170.4 43.9)" fill="#2c8a4b"/><ellipse cx="181.8" cy="62.4" rx="15" ry="6" transform="rotate(400 181.8 62.4)" fill="#15582d"/><ellipse cx="188.4" cy="83.1" rx="15" ry="6" transform="rotate(414 188.4 83.1)" fill="#3a9e5a"/><circle cx="183.1" cy="122.3" r="5.5" fill="#d7263d"/><circle cx="181.3" cy="120.5" r="1.6" fill="#ffd0d6"/><circle cx="140.2" cy="157.3" r="5.5" fill="#d7263d"/><circle cx="138.4" cy="155.5" r="1.6" fill="#ffd0d6"/><circle cx="92.5" cy="185.7" r="5.5" fill="#d7263d"/><circle cx="90.7" cy="183.9" r="1.6" fill="#ffd0d6"/><circle cx="50.5" cy="149.5" r="5.5" fill="#d7263d"/><circle cx="48.7" cy="147.7" r="1.6" fill="#ffd0d6"/><circle cx="14.3" cy="107.5" r="5.5" fill="#d7263d"/><circle cx="12.5" cy="105.7" r="1.6" fill="#ffd0d6"/><circle cx="42.7" cy="59.8" r="5.5" fill="#d7263d"/><circle cx="40.9" cy="58.0" r="1.6" fill="#ffd0d6"/><circle cx="77.7" cy="16.9" r="5.5" fill="#d7263d"/><circle cx="75.9" cy="15.1" r="1.6" fill="#ffd0d6"/><circle cx="129.6" cy="36.6" r="5.5" fill="#d7263d"/><circle cx="127.8" cy="34.8" r="1.6" fill="#ffd0d6"/><circle cx="177.9" cy="63.7" r="5.5" fill="#d7263d"/><circle cx="176.1" cy="61.9" r="1.6" fill="#ffd0d6"/>
+  <use href="#bow" x="62" y="146" width="76" height="50"/>
+ </symbol>
+</svg>
+<div class="garland" aria-hidden="true"><svg width="100%" height="70"><rect width="100%" height="70" fill="url(#gar)"/></svg></div>
 
 <!-- START -->
 <style>
-#start{min-height:100vh;display:grid;place-items:center;text-align:center}
-#start .card{max-width:440px;width:100%;display:grid;gap:14px}
-.tree{font-size:15px;color:var(--gold);letter-spacing:6px}
+#start{min-height:calc(100vh - 70px);display:grid;place-items:center;text-align:center}
+#start .card{max-width:440px;width:100%;display:grid;gap:14px;text-align:left;margin-top:20px}
+.titlewrap{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,20px)}
+.titlewrap .wreath{--w:clamp(64px,14vw,130px)}
+.tag{display:inline-block;background:var(--red);color:var(--cream);font-weight:900;padding:6px 16px;border-radius:99px;letter-spacing:1px;font-size:14px;border:2px dashed #ffffff66}
 </style>
 <section id="start" class="wrap">
   <div style="display:grid;gap:22px;width:100%;justify-items:center">
-    <div class="tree">★ JULEBORD 2026 · POPLÅTER ★</div>
-    <h1>Sang-Jeopardy</h1>
-    <div class="card" id="joinCard">
+    <span class="tag">★ JULEBORD 2026 · POPLÅTER ★</span>
+    <div class="titlewrap"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><h1>Sang-Jeopardy</h1><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg></div>
+    <div class="card" id="joinCard"><svg class="cbow" aria-hidden="true"><use href="#bow"/></svg>
       <label for="nameIn" style="font-weight:900">Ditt navn</label>
       <input id="nameIn" maxlength="16" autocomplete="off" placeholder="F.eks. Ingrid">
       <label for="codeIn" style="font-weight:900">Romkode</label>
@@ -49,65 +85,75 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffffff55;back
       <button class="btn" id="joinBtn">Bli med</button>
       <div id="joinErr" class="muted" style="color:#ffb3bd"></div>
     </div>
-    <button class="btn sec" id="hostBtn">Jeg er vert – start nytt spill</button>
+    <button class="btn gold" id="hostBtn">Jeg er vert – start nytt spill</button>
   </div>
 </section>
 
 <!-- HOST -->
 <style>
-#host .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-#host h1{font-size:clamp(32px,5vw,54px)}
-.code{font-family:Anton,sans-serif;font-size:clamp(34px,6vw,60px);color:var(--gold);letter-spacing:6px;line-height:1}
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cat{background:var(--blue);border:2px solid #000;padding:10px 6px;text-align:center;font-weight:900;font-size:clamp(12px,1.6vw,18px);text-transform:uppercase;min-height:64px;display:grid;place-items:center;border-radius:8px}
-.cell{background:var(--blue);border:2px solid #000;border-radius:8px;color:var(--gold);font-family:Anton,sans-serif;font-size:clamp(24px,4vw,48px);min-height:clamp(56px,9vh,96px);cursor:pointer;text-shadow:0 3px 0 #000}
-.cell:hover{background:#1530c4}.cell.used{color:transparent;background:#08135f;cursor:default;text-shadow:none}
-.side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+#host .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin:6px 0 18px}
+#host h1{font-size:clamp(38px,6vw,64px)}
+.ht{display:flex;align-items:center;gap:12px}.ht .wreath{--w:clamp(54px,7vw,80px)}
+.code{font-family:Anton,sans-serif;font-size:clamp(34px,6vw,60px);color:var(--gold);letter-spacing:6px;line-height:1;background:var(--red);padding:6px 16px;border-radius:12px;border:2px dashed #ffffff77}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,12px);padding-top:6px}
+.cat{background:linear-gradient(var(--red),var(--red2));padding:10px 6px 14px;text-align:center;font-weight:900;font-size:clamp(11px,1.5vw,17px);text-transform:uppercase;min-height:66px;display:grid;place-items:center;border-radius:10px 10px 4px 4px;position:relative;color:var(--cream);box-shadow:0 4px 10px #0005}
+.cat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(45deg,#fff 0 7px,#c8102e 7px 14px)}
+.cell{position:relative;border:0;border-radius:8px;min-height:clamp(56px,8.5vh,100px);cursor:pointer;margin-top:12px;
+ background:linear-gradient(90deg,transparent 44%,var(--gold) 44% 56%,transparent 56%),linear-gradient(transparent 42%,var(--gold) 42% 58%,transparent 58%),var(--gift,#c8102e);box-shadow:inset 0 -6px 0 #0003,0 5px 10px #0005;transition:transform .15s}
+.cell:nth-child(odd){--gift:linear-gradient(#22924f,#146b38)}.cell:nth-child(even){--gift:linear-gradient(#e0263f,#a30d24)}
+.cell .cb{position:absolute;top:-16px;left:50%;width:46px;height:30px;transform:translateX(-50%);filter:drop-shadow(0 2px 1px #0006)}
+.cell span{position:relative;font-family:Anton,sans-serif;font-size:clamp(18px,2.8vw,32px);color:#3a2500;background:var(--cream);padding:2px 10px;border-radius:8px;box-shadow:0 2px 0 #0003}
+.cell:hover{transform:translateY(-3px) rotate(-1deg)}
+.cell.used{background:#ffffff0d;box-shadow:inset 0 0 0 2px #ffffff22;cursor:default;transform:none}.cell.used .cb,.cell.used span{display:none}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
 @media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}}
 .lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
 @media(max-width:600px){.lobby{grid-template-columns:minmax(0,1fr)}}
-#qr{background:#fff;padding:12px;border-radius:14px;width:max-content}
+.qrw{position:relative;width:max-content;padding:22px;justify-self:center}
+.qrw .wreath{position:absolute;inset:-30px;--w:auto;width:calc(100% + 60px);z-index:0}
+#qr{position:relative;z-index:1;background:#fff;padding:0;border-radius:50%;width:240px;height:240px;display:grid;place-items:center;overflow:hidden}
+#qr img,#qr canvas{width:150px!important;height:150px!important}
 .plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:#ffffff22;border-radius:99px;padding:6px 14px;font-weight:700}
+.chip{background:var(--green);border-radius:99px;padding:6px 14px;font-weight:700;border:2px solid #ffffff33}
 .chip.off{opacity:.4}
-.scores li{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #ffffff22;font-weight:700}
+.scores li{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px dashed #f2c14e55;font-weight:700}
 .scores ol{list-style:none;padding:0;margin:0}
 .scores .pts{font-family:Anton,sans-serif;color:var(--gold);font-size:22px}
-.qview{text-align:center;display:grid;gap:18px;padding:clamp(18px,4vw,48px)}
+.qview{text-align:center;display:grid;gap:18px;padding:clamp(30px,4vw,48px) clamp(16px,4vw,48px)}
 .qview .meta{color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .qview .qt{font-size:clamp(26px,4.2vw,50px);line-height:1.15;font-weight:900;text-wrap:balance}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{padding:16px;border-radius:14px;font-weight:900;font-size:clamp(17px,2vw,24px);border:3px solid transparent;text-align:left;display:flex;gap:12px;align-items:center;color:#fff}
-.opt b{font-family:Anton,sans-serif;font-size:26px;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:#0004;flex:none}
-.o0{background:#d7263d}.o1{background:#1f6fd6}.o2{background:#e0a100}.o3{background:#1f8a4c}
-.opt.dim{opacity:.3}.opt.right{border-color:#fff;box-shadow:0 0 0 4px var(--gold)}
-.timer{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.opt{padding:16px;border-radius:14px;font-weight:900;font-size:clamp(17px,2vw,24px);border:3px solid transparent;text-align:left;display:flex;gap:12px;align-items:center;color:#fff;box-shadow:inset 0 -5px 0 #0003}
+.opt b{font-family:Anton,sans-serif;font-size:24px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--cream);color:#3a2500;flex:none}
+.o0{background:#c8102e}.o1{background:#1b7f45}.o2{background:#c98a0c}.o3{background:#2457a8}
+.opt.dim{opacity:.3}.opt.right{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold),0 0 24px var(--gold)}
+.timer{height:12px;background:#ffffff1f;border-radius:99px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:repeating-linear-gradient(45deg,#fff 0 10px,#c8102e 10px 20px)}
 .res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .res span{padding:6px 12px;border-radius:99px;font-weight:700}
 .res .ok{background:var(--green)}.res .no{background:#ffffff22}
 </style>
 <section id="host" class="wrap hide">
   <div class="top">
-    <h1>Sang-Jeopardy</h1>
+    <div class="ht"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><h1>Sang-Jeopardy</h1></div>
     <div style="text-align:right"><div class="muted">Romkode</div><div class="code" id="hCode">----</div></div>
   </div>
   <div id="hStatus" class="muted" style="margin-bottom:10px">Kobler til …</div>
 
-  <div id="hLobby" class="card lobby">
-    <div id="qr"></div>
+  <div id="hLobby" class="card lobby"><svg class="cbow" aria-hidden="true"><use href="#bow"/></svg>
+    <div class="qrw"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><div id="qr"></div></div>
     <div>
       <h2 style="margin:0;font-size:32px">Skann for å bli med</h2>
       <p class="muted" style="margin:6px 0">Eller gå til <b id="hUrl"></b> og skriv koden.</p>
       <div class="plist" id="hLobbyList"><span class="muted">Ingen spillere ennå …</span></div>
-      <div class="row" style="margin-top:16px"><button class="btn" id="startGame">Start spillet</button></div>
+      <div class="row" style="margin-top:16px"><button class="btn gold" id="startGame">Start spillet</button></div>
     </div>
   </div>
 
   <div id="hGame" class="side hide">
     <div>
       <div class="board" id="board"></div>
-      <div id="qPanel" class="card qview hide" style="margin-top:0">
+      <div id="qPanel" class="card qview hide" style="margin-top:20px"><svg class="cbow" aria-hidden="true"><use href="#bow"/></svg>
         <div class="meta" id="qMeta"></div>
         <div class="qt" id="qText"></div>
         <div class="timer"><i id="qBar"></i></div>
@@ -115,12 +161,12 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffffff55;back
         <div id="qCount" class="muted"></div>
         <div class="res" id="qRes"></div>
         <div class="row" style="justify-content:center">
-          <button class="btn red" id="revealBtn">Vis svaret nå</button>
-          <button class="btn hide" id="backBtn">Tilbake til brettet</button>
+          <button class="btn" id="revealBtn">Vis svaret nå</button>
+          <button class="btn gold hide" id="backBtn">Tilbake til brettet</button>
         </div>
       </div>
     </div>
-    <aside class="card scores">
+    <aside class="card scores" style="margin-top:20px"><svg class="cbow" aria-hidden="true"><use href="#bow"/></svg>
       <h2 style="margin:0 0 8px;font-size:28px">Poeng</h2>
       <ol id="hScores"></ol>
       <div class="row" style="margin-top:16px">
@@ -130,23 +176,27 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffffff55;back
     </aside>
   </div>
 
-  <div id="hEnd" class="card hide" style="text-align:center;margin-top:16px">
+  <div id="hEnd" class="card hide" style="text-align:center;margin-top:40px"><svg class="cbow" aria-hidden="true"><use href="#bow"/></svg>
     <h2 style="font-size:44px;margin:0;color:var(--gold)">Vinneren er …</h2>
-    <div class="big" id="winner" style="font-size:clamp(48px,9vw,96px)"></div>
+    <div class="xmas" id="winner" style="font-size:clamp(52px,10vw,110px);color:var(--gold);line-height:1.1"></div>
   </div>
 </section>
 
 <!-- PLAYER -->
 <style>
-#player{min-height:100vh;display:flex;flex-direction:column;gap:16px;padding-top:16px}
-.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#player{min-height:calc(100vh - 70px);display:flex;flex-direction:column;gap:16px;padding-top:30px}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--red);border-radius:16px;padding:10px 16px;border:2px dashed #ffffff55}
 .pbar .nm{font-weight:900;font-size:20px}
 .pbar .pts{font-family:Anton,sans-serif;font-size:30px;color:var(--gold)}
-.pmain{flex:1;display:grid;align-content:center;gap:16px;text-align:center;padding-bottom:30px}
+.pmain{flex:1;display:grid;align-content:center;justify-items:center;gap:16px;text-align:center;padding-bottom:30px}
+.pmain>*{width:100%}
 .pmain .big{font-size:clamp(36px,10vw,60px);line-height:1.05}
+.pw{position:relative;width:min(78vw,300px)!important;aspect-ratio:1;display:grid;place-items:center}
+.pw .wreath{position:absolute;inset:0;width:100%}
+.pw div{position:relative;font-family:"Mountains of Christmas",serif;font-weight:700;font-size:clamp(30px,9vw,44px);line-height:1;color:var(--gold);text-shadow:0 2px 0 #6b1020;margin-top:-14px}
 .popt{min-height:76px;font-size:20px;justify-content:flex-start;cursor:pointer}
 .popt:active{transform:scale(.98)}
-.verdict{font-family:Anton,sans-serif;font-size:56px;line-height:1}
+.verdict{font-family:"Mountains of Christmas",serif;font-weight:700;font-size:60px;line-height:1}
 </style>
 <section id="player" class="wrap hide">
   <div class="pbar"><span class="nm" id="pName"></span><span class="pts" id="pPts">0</span></div>
@@ -260,7 +310,7 @@ function renderHost(){
   const names=Object.keys(H.scores);
   $("#hLobbyList").innerHTML=names.length?names.map(n=>`<span class="chip ${H.conns.has(n)?"":"off"}">${esc(n)}</span>`).join(""):'<span class="muted">Ingen spillere ennå …</span>';
   $("#board").innerHTML=CATS.map(c=>`<div class="cat">${esc(c.n)}</div>`).join("")+
-    VALS.map((v,vi)=>CATS.map((c,ci)=>{const k=ci+"-"+vi,u=H.used.includes(k);return `<button class="cell ${u?"used":""}" data-k="${k}" ${u?"disabled":""} aria-label="${esc(c.n)} ${v}">${v}</button>`}).join("")).join("");
+    VALS.map((v,vi)=>CATS.map((c,ci)=>{const k=ci+"-"+vi,u=H.used.includes(k);return `<button class="cell ${u?"used":""}" data-k="${k}" ${u?"disabled":""} aria-label="${esc(c.n)} ${v}"><svg class="cb" aria-hidden="true"><use href="#bow"/></svg><span>${v}</span></button>`}).join("")).join("");
   $("#board").classList.toggle("hide",!!H.cur);$("#qPanel").classList.toggle("hide",!H.cur);
   $("#hScores").innerHTML=ranking().map(([n,p],i)=>`<li><span>${i+1}. ${esc(n)}${H.conns.has(n)?"":" <span class='muted'>(frakoblet)</span>"}</span><span class="pts">${p}</span></li>`).join("")||'<li class="muted">Ingen spillere</li>';
 }
@@ -347,16 +397,16 @@ function pMsg(d){
     P.tick=setInterval(()=>{const l=Math.max(0,ends-Date.now());const b=$("#pBar");if(b)b.style.width=(l/(TIME*10))+"%"},200);
     for(const b of document.querySelectorAll(".popt"))b.onclick=()=>{
       if(P.conn&&P.conn.open)P.conn.send({t:"a",i:Number(b.dataset.i)});
-      clearInterval(P.tick);pView('<div class="big">Svar sendt!</div><div class="muted">Venter på de andre …</div>');
+      clearInterval(P.tick);pView('<div class="pw"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><div>Svar sendt!</div></div><div class="muted">Venter på de andre …</div>');
     };
-  }else if(d.phase==="q"){pView('<div class="big">Svar sendt!</div><div class="muted">Venter på de andre …</div>')}
+  }else if(d.phase==="q"){pView('<div class="pw"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><div>Svar sendt!</div></div><div class="muted">Venter på de andre …</div>')}
   else if(d.phase==="r"){
     pView(`<div class="verdict" style="color:${d.ok?"#7dffa8":"#ffb3bd"}">${d.ok?"Riktig! +"+esc(d.val):(d.answered?"Feil":"For sent")}</div>
       <div class="muted">Riktig svar:</div><div style="font-size:26px;font-weight:900">${esc(d.correct)}</div>`);
   }else if(d.phase==="end"){
-    pView(`<div class="muted">Vinneren er</div><div class="big" style="color:var(--gold)">${esc(d.winner)}</div><div>Du fikk ${esc(d.pts)} poeng. God jul! 🎄</div>`);
+    pView(`<div class="muted">Vinneren er</div><div class="pw"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><div>${esc(d.winner)}</div></div><div>Du fikk ${esc(d.pts)} poeng. God jul! 🎄</div>`);
   }else{
-    pView(`<div class="big">Du er med!</div><div class="muted">${d.started?"Se på skjermen – verten velger neste spørsmål.":"Venter på at verten starter spillet …"}</div>`);
+    pView(`<div class="pw"><svg class="wreath" aria-hidden="true"><use href="#wreath"/></svg><div>Du er med!</div></div><div class="muted">${d.started?"Se på skjermen – verten velger neste spørsmål.":"Venter på at verten starter spillet …"}</div>`);
   }
 }
 $("#joinBtn").onclick=join;
